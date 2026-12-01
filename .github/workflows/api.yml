@@ -1,0 +1,23 @@
+name: API
+
+on:
+  push:
+    branches: [main]
+    paths: ['Portfolio.API/**', 'Portfolio.API.Tests/**', 'Portfolio.sln', '.github/workflows/api.yml']
+  pull_request:
+    paths: ['Portfolio.API/**', 'Portfolio.API.Tests/**', 'Portfolio.sln', '.github/workflows/api.yml']
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: 10.0.x
+      - run: dotnet test Portfolio.sln --configuration Release
+      - name: Build Docker image
+        run: docker build -t portfolio-api Portfolio.API

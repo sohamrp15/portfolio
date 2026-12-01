@@ -1,0 +1,13 @@
+version: 2
+updates:
+  - package-ecosystem: npm
+    directory: /portfolio-frontend
+    schedule: { interval: monthly }
+    groups:
+      angular: { patterns: ['@angular/*'] }
+  - package-ecosystem: nuget
+    directory: /
+    schedule: { interval: monthly }
+  - package-ecosystem: github-actions
+    directory: /
+    schedule: { interval: monthly }
