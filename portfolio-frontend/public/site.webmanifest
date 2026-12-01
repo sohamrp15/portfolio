@@ -1,0 +1,11 @@
+{
+  "name": "Soham Patadia · Senior Software Engineer",
+  "short_name": "Soham",
+  "icons": [
+    { "src": "/favicon.svg", "type": "image/svg+xml", "sizes": "any" },
+    { "src": "/apple-touch-icon.png", "type": "image/png", "sizes": "180x180" }
+  ],
+  "theme_color": "#0a0b0f",
+  "background_color": "#0a0b0f",
+  "display": "browser"
+}
