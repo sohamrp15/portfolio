@@ -1,0 +1,26 @@
+# OS / editors
+.DS_Store
+Thumbs.db
+.idea/
+.vs/
+*.user
+*.suo
+
+# .NET
+bin/
+obj/
+TestResults/
+
+# Secrets — never commit these
+.env
+.env.*
+!.env.example
+appsettings.Development.json
+appsettings.*.local.json
+*.pfx
+
+# Node / Angular (see portfolio-frontend/.gitignore for the rest)
+node_modules/
+
+# Claude Code local state
+.claude/
