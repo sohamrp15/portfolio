@@ -1,0 +1,15 @@
+@api = http://localhost:5080
+
+GET {{api}}/health
+
+###
+
+POST {{api}}/api/contact
+Content-Type: application/json
+
+{
+  "name": "Test Visitor",
+  "email": "visitor@example.com",
+  "subject": "Hello",
+  "message": "Just testing the contact form locally."
+}
