@@ -1,6 +1,7 @@
 name: API
 
 on:
+  workflow_dispatch:
   push:
     branches: [main]
     paths: ['Portfolio.API/**', 'Portfolio.API.Tests/**', 'Portfolio.sln', '.github/workflows/api.yml']
