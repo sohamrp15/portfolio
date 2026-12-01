@@ -1,0 +1,26 @@
+# Render Blueprint for the contact API (free plan).
+# Render → New → Blueprint → pick this repo. It will ask for the values marked `sync: false`.
+services:
+  - type: web
+    name: portfolio-api
+    runtime: docker
+    plan: free
+    region: singapore
+    dockerfilePath: ./Portfolio.API/Dockerfile
+    dockerContext: ./Portfolio.API
+    healthCheckPath: /health
+    autoDeploy: true
+    buildFilter:
+      paths:
+        - Portfolio.API/**
+    envVars:
+      - key: ASPNETCORE_ENVIRONMENT
+        value: Production
+      - key: Cors__AllowedOrigins__0
+        sync: false # your Vercel site URL, e.g. https://sohampatadia.vercel.app
+      - key: Resend__ApiKey
+        sync: false # from resend.com → API Keys
+      - key: Resend__To
+        sync: false # inbox that receives contact messages
+      - key: ConnectionStrings__Portfolio
+        sync: false # Neon → Connect → .NET connection string (optional)
